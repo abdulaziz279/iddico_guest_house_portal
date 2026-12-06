@@ -51,6 +51,7 @@
       backdrop-filter: blur(8px);
       z-index: 2147483647;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 1rem;
@@ -70,7 +71,7 @@
       border: 1px solid #334155;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
       overflow: hidden;
-      margin: auto;
+      margin: 0 auto;
     }
 
     .dev-modal-header {
@@ -485,6 +486,8 @@
 
   <!-- DEVELOPER FIRST-ENTRY MODAL (SMALL, TABLET & DESKTOP SCREENS) -->
   <div id="devLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
+    <div id="devDigitalClock" class="clock-display">00:00:00 AM</div>
+    <div id="devDigitalDate" class="clock-date">Loading date...</div>
     <div class="dev-modal-box">
       <div class="dev-modal-header">
         <i class="fa-solid fa-code"></i>
@@ -1238,6 +1241,7 @@
 
       if (devId === 'dev' && devPass === 'dev123') {
         errEl.style.display = 'none';
+        sessionStorage.setItem('edico_dev_authenticated', 'true');
         document.getElementById('devLoginOverlay').classList.add('hidden');
         document.getElementById('devIdInput').value = '';
         document.getElementById('devPasswordInput').value = '';
@@ -1247,6 +1251,9 @@
     }
 
     window.onload = function() {
+      if (sessionStorage.getItem('edico_dev_authenticated') === 'true') {
+        document.getElementById('devLoginOverlay').classList.add('hidden');
+      }
       startClock();
       applyThemeState();
       
@@ -1282,6 +1289,11 @@
         const dateEl = document.getElementById('largeDigitalDate');
         if (clockEl) clockEl.innerText = timeStr;
         if (dateEl) dateEl.innerText = dateStr;
+
+        const devClockEl = document.getElementById('devDigitalClock');
+        const devDateEl = document.getElementById('devDigitalDate');
+        if (devClockEl) devClockEl.innerText = timeStr;
+        if (devDateEl) devDateEl.innerText = dateStr;
       }
       updateTime();
       setInterval(updateTime, 1000);
